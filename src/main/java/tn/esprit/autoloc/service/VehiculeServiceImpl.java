@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.domain.Agence;
+import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.domain.StatutVehicule;
@@ -126,5 +127,17 @@ public class VehiculeServiceImpl implements IVehiculeService {
             }
         }
         vehicule.setEquipements(equipements);
+    }
+
+    // ================= Atelier 8 : requêtes =================
+
+    @Override
+    public List<VehiculeDTO> vehiculesDisponibles(String ville, CategorieVehicule categorie,
+                                                  LocalDate dateDebut, LocalDate dateFin) {
+        if (dateFin.isBefore(dateDebut)) {
+            throw new IllegalArgumentException("La date de fin ne peut pas précéder la date de début");
+        }
+        return vehiculeRepository.vehiculesDisponibles(ville, categorie, dateDebut, dateFin)
+                .stream().map(vehiculeMapper::toDto).toList();
     }
 }

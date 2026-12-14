@@ -99,4 +99,18 @@ public class ContratController {
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
         return contratService.affecterContratAReservation(dateSignature, dateDebut, dateFin);
     }
+
+    // ================= Atelier 8 : requêtes =================
+
+    @Operation(summary = "Contrats d'un client (nom et prénom) — requête keyword")
+    @GetMapping("/client")
+    public List<ContratDTO> findByClient(@RequestParam String nom, @RequestParam String prenom) {
+        return contratService.findByClient(nom, prenom);
+    }
+
+    @Operation(summary = "Contrats arrivant à échéance sous N heures — JPQL")
+    @GetMapping("/echeance")
+    public List<ContratDTO> contratsArrivantAEcheance(@RequestParam(defaultValue = "48") int heures) {
+        return contratService.contratsArrivantAEcheance(heures);
+    }
 }

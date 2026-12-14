@@ -6,6 +6,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import java.math.BigDecimal;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -16,11 +17,13 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.service.IAgenceService;
 import tn.esprit.autoloc.web.dto.AgenceRequestDTO;
 import tn.esprit.autoloc.web.dto.AgenceResponseDTO;
+import tn.esprit.autoloc.web.dto.ChiffreAffairesAgenceDTO;
 
 @Tag(name = "Agences", description = "Gestion des agences")
 @RestController
@@ -80,5 +83,19 @@ public class AgenceController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@Parameter(description = "Identifiant") @PathVariable Long id) {
         agenceService.deleteById(id);
+    }
+
+    // ================= Atelier 8 : requêtes =================
+
+    @Operation(summary = "Agences ayant un contrat de montant supérieur à une valeur — requête keyword")
+    @GetMapping("/montant-superieur")
+    public List<AgenceResponseDTO> findAgencesAvecContratSuperieurA(@RequestParam BigDecimal montant) {
+        return agenceService.findAgencesAvecContratSuperieurA(montant);
+    }
+
+    @Operation(summary = "Chiffre d'affaires par agence — JPQL")
+    @GetMapping("/chiffre-affaires")
+    public List<ChiffreAffairesAgenceDTO> chiffreAffairesParAgence() {
+        return agenceService.chiffreAffairesParAgence();
     }
 }

@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.service;
 
+import java.math.BigDecimal;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -9,6 +10,7 @@ import tn.esprit.autoloc.mapper.AgenceMapper;
 import tn.esprit.autoloc.repository.IAgenceRepository;
 import tn.esprit.autoloc.web.dto.AgenceRequestDTO;
 import tn.esprit.autoloc.web.dto.AgenceResponseDTO;
+import tn.esprit.autoloc.web.dto.ChiffreAffairesAgenceDTO;
 
 @Service
 @RequiredArgsConstructor
@@ -51,5 +53,19 @@ public class AgenceServiceImpl implements IAgenceService {
     private Agence getAgence(Long id) {
         return agenceRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Agence", id));
+    }
+
+    // ================= Atelier 8 : requêtes =================
+
+    @Override
+    public List<AgenceResponseDTO> findAgencesAvecContratSuperieurA(BigDecimal montant) {
+        return agenceRepository.findDistinctByVehiculesReservationsContratMontantTotalGreaterThan(montant)
+                .stream().map(agenceMapper::toDto).toList();
+    }
+
+    @Override
+    public List<ChiffreAffairesAgenceDTO> chiffreAffairesParAgence() {
+        // la requête JPQL renvoie directement des DTO (SELECT new ...) : pas de mapper
+        return agenceRepository.chiffreAffairesParAgence();
     }
 }

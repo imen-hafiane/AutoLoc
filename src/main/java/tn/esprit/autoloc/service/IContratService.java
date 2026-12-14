@@ -19,4 +19,9 @@ public interface IContratService {
 
     // ---- Atelier 7 : affectation
     ContratDTO affecterContratAReservation(LocalDate dateSignature, LocalDate dateDebut, LocalDate dateFin);
+
+    // ---- Atelier 8 : requêtes
+    List<ContratDTO> findByClient(String nom, String prenom);
+
+    List<ContratDTO> contratsArrivantAEcheance(int heures);
 }

@@ -135,4 +135,15 @@ public class ReservationServiceImpl implements IReservationService {
         return vehiculeRepository.findById(idVehicule)
                 .orElseThrow(() -> new ResourceNotFoundException("Vehicule", idVehicule));
     }
+
+    // ================= Atelier 8 : requêtes =================
+
+    @Override
+    public List<ReservationResponseDTO> findByClientVehiculeEtPeriode(Long idClient, Long idVehicule,
+                                                                      LocalDate debut, LocalDate fin) {
+        verifierDates(debut, fin);
+        return reservationRepository
+                .findByClientIdClientAndVehiculeIdVehiculeAndDateFinBetweenOrderByDateFinDesc(idClient, idVehicule, debut, fin)
+                .stream().map(reservationMapper::toDto).toList();
+    }
 }

@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.service;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -84,5 +85,24 @@ public class ContratServiceImpl implements IContratService {
     private Contrat getContrat(Long id) {
         return contratRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Contrat", id));
+    }
+
+    // ================= Atelier 8 : requêtes =================
+
+    @Override
+    public List<ContratDTO> findByClient(String nom, String prenom) {
+        return contratRepository.findByReservationClientNomAndReservationClientPrenom(nom, prenom)
+                .stream().map(contratMapper::toDto).toList();
+    }
+
+    // l'échéance d'un contrat = date de fin de sa réservation ; on convertit "dans N heures" en date limite
+    @Override
+    public List<ContratDTO> contratsArrivantAEcheance(int heures) {
+        if (heures < 0) {
+            throw new IllegalArgumentException("Le nombre d'heures doit être positif");
+        }
+        LocalDate dateLimite = LocalDateTime.now().plusHours(heures).toLocalDate();
+        return contratRepository.contratsArrivantAEcheance(dateLimite)
+                .stream().map(contratMapper::toDto).toList();
     }
 }
